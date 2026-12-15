@@ -22,6 +22,7 @@
 .codes-empty{grid-column:1/-1;padding:22px;border:1px solid #34363e;border-radius:10px;background:#15161a;text-align:center}.codes-empty strong{display:block;margin-bottom:7px;font-size:15px}.codes-empty p{max-width:620px;margin:0 auto;color:var(--muted);font-size:13px;line-height:1.6}
 
 /* Manual ad slots take up space only after AdSense reports a filled unit. */
+.copy-button.copied,.copy-button.copied:hover{background:#34363e;border-color:#626570;color:#fff}
 .ad-slot{display:none}
 .game-main:not(:has(>.ad-slot:not(.content-hidden) [data-ad-status="filled"])){grid-template-columns:minmax(0,1fr);max-width:900px}
 .ad-slot:not(.content-hidden):has([data-ad-status="filled"]){display:grid;place-items:center;width:100%;padding:18px 0}

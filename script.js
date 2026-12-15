@@ -53,9 +53,24 @@ function setupDigitRain(){
 }
 function showToast(message){const toast=byId("toast");if(!toast)return;toast.textContent=message;toast.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>toast.classList.remove("show"),2200)}
 async function copyCode(text,button){
-  try{await navigator.clipboard.writeText(text)}catch{const area=document.createElement("textarea");area.value=text;document.body.append(area);area.select();document.execCommand("copy");area.remove()}
+  if(button.classList.contains("copied")){
+    button.textContent=button.dataset.copyLabel;
+    button.classList.remove("copied");
+    button.setAttribute("aria-pressed","false");
+    return;
+  }
+  if(button.dataset.copyPending)return;
+  button.dataset.copyPending="true";
+  try{await navigator.clipboard.writeText(text)}catch{
+    const area=document.createElement("textarea");area.value=text;document.body.append(area);
+    try{area.select();if(!document.execCommand("copy"))return}catch{return}finally{area.remove();button.focus()}
+  }finally{delete button.dataset.copyPending}
   const messages=window.gameCopyMessages||state.i18n?.game||{copied:"Copied ✓",copiedToast:"Code {code} copied"};
-  const original=button.textContent;button.textContent=messages.copied;button.classList.add("copied");showToast(messages.copiedToast.replace("{code}",text));setTimeout(()=>{button.textContent=original;button.classList.remove("copied")},1800)
+  button.dataset.copyLabel=button.textContent;
+  button.textContent=messages.copied;
+  button.classList.add("copied");
+  button.setAttribute("aria-pressed","true");
+  showToast(messages.copiedToast.replace("{code}",text));
 }
 window.copyCode=copyCode;
 document.addEventListener("DOMContentLoaded",async()=>{
