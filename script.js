@@ -1,5 +1,9 @@
 const state={games:[],i18n:null,locale:document.documentElement.lang==="pt-BR"?"pt-BR":"en",activeResult:-1};
 const fallbackImage="/assets/ui/favicon.png";
+// Suppress the browser image menu on public pages, including dynamic images.
+document.addEventListener("contextmenu",event=>{
+  if(event.target instanceof HTMLImageElement)event.preventDefault();
+});
 const byId=id=>document.getElementById(id);
 const safeImage=url=>url||fallbackImage;
 const translatedGame=game=>({...game,...(game.translations?.[state.locale]||game.translations?.en||{})});
