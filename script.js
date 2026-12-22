@@ -8,24 +8,37 @@ const byId=id=>document.getElementById(id);
 const safeImage=url=>url||fallbackImage;
 const translatedGame=game=>({...game,...(game.translations?.[state.locale]||game.translations?.en||{})});
 const gameUrl=slug=>`/${state.locale==="pt-BR"?"pt-br":"en"}/games/${encodeURIComponent(slug)}`;
+function searchKey(text){
+  return text.normalize("NFD").toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]/g,"");
+}
 function searchMarkup(query){
-  const normalized=query.trim().toLocaleLowerCase(state.locale);
-  const matches=state.games.map(translatedGame).filter(game=>game.title.toLocaleLowerCase(state.locale).includes(normalized)||game.slug.includes(normalized));
+  const normalized=searchKey(query);
+  const score=game=>Math.min(...[game.title,game.slug].map(searchKey).map(key=>
+    key===normalized?0:key.startsWith(normalized)?1:key.includes(normalized)?2:3));
+  const matches=normalized?state.games.map(translatedGame).filter(game=>score(game)<3)
+    .sort((a,b)=>score(a)-score(b)||a.title.localeCompare(b.title,state.locale)):[];
   if(!matches.length)return`<div class="search-empty">${state.i18n.search.empty}</div>`;
   return matches.map((game,index)=>{const status=game.codeStatus&&game.codeStatus!=="active"?`<em class="search-status">${game.codeStatus==="no-code-system"?state.i18n.search.noCodeSystem:state.i18n.search.noActiveCodes}</em>`:"";return`<a class="search-result" role="option" aria-selected="${index===state.activeResult}" href="${gameUrl(game.slug)}"><img src="${safeImage(game.icon)}" alt=""><span><span class="search-result-title"><strong>${game.title}</strong>${status}</span><small>${game.description}</small></span></a>`}).join("");
 }
 function setupSearch(){
   const input=byId("game-search"),results=byId("search-results");if(!input||!results)return;
   const update=()=>{const query=input.value;state.activeResult=-1;results.hidden=!query.trim();input.setAttribute("aria-expanded",String(!results.hidden));if(!results.hidden)results.innerHTML=searchMarkup(query)};
+  input.setAttribute("role","combobox");
+  input.addEventListener("focus",update);
+  results.addEventListener("error",event=>{
+    if(event.target instanceof HTMLImageElement && event.target.getAttribute("src")!==fallbackImage)event.target.src=fallbackImage;
+  },true);
   input.addEventListener("input",update);
   input.addEventListener("keydown",event=>{
     const options=[...results.querySelectorAll('[role="option"]')];
     if(event.key==="Escape"){results.hidden=true;input.setAttribute("aria-expanded","false");return}
-    if(!["ArrowDown","ArrowUp","Enter"].includes(event.key)||!options.length)return;
+    if(results.hidden||!["ArrowDown","ArrowUp","Enter"].includes(event.key)||!options.length)return;
     event.preventDefault();
-    if(event.key==="Enter"&&state.activeResult>=0){options[state.activeResult].click();return}
-    state.activeResult=(state.activeResult+(event.key==="ArrowUp"?-1:1)+options.length)%options.length;
+    if(event.key==="Enter"){options[Math.max(0,state.activeResult)].click();return}
+    const previous=event.key==="ArrowUp";
+    state.activeResult=state.activeResult<0?(previous?options.length-1:0):(state.activeResult+(previous?-1:1)+options.length)%options.length;
     options.forEach((option,index)=>option.setAttribute("aria-selected",String(index===state.activeResult)));
+    options[state.activeResult].scrollIntoView({block:"nearest"});
   });
   document.querySelectorAll("[data-focus-search]").forEach(button=>button.addEventListener("click",()=>input.focus()));
   document.addEventListener("keydown",event=>{if((event.key==="/"||((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"))&&!/input|textarea/i.test(document.activeElement.tagName)){event.preventDefault();input.focus()}});

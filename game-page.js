@@ -1,3 +1,4 @@
+import("/promotions.js").catch(()=>console.warn("Promotion unavailable"));
 const gameBody=document.body;
 const gameSlug=gameBody.dataset.gameSlug;
 const gameLocale=document.documentElement.lang==="pt-BR"?"pt-BR":"en";
