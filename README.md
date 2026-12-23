@@ -267,7 +267,7 @@ O autor padrão do site é configurado em `data/site.json` por `defaultAuthorId`
 
 ## Painel editorial privado
 
-O painel em `/admin` não é divulgado no site público, possui `noindex` e exige uma conta autorizada no Firebase Authentication. Visitantes não precisam de conta e não veem links de acesso administrativo.
+O painel editorial não é divulgado no site público, possui `noindex` e exige uma conta autorizada no Firebase Authentication. Visitantes não precisam de conta e não veem links de acesso administrativo.
 
 Variáveis necessárias na Vercel:
 

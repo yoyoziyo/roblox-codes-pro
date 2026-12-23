@@ -45,14 +45,15 @@ test("admin publication writes game and attributes index entry",async()=>{
 test("admin panel is private, unlinked and excluded from indexing",async()=>{
   const base=path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(.:)/,"$1")),"..");
   const [admin,robots,home,vercel]=await Promise.all([
-    fs.readFile(path.join(base,"admin/index.html"),"utf8"),
+    fs.readFile(path.join(base,"centraly/index.html"),"utf8"),
     fs.readFile(path.join(base,"robots.txt"),"utf8"),
     fs.readFile(path.join(base,"pt-br/index.html"),"utf8"),
     fs.readFile(path.join(base,"vercel.json"),"utf8")
   ]);
   assert.match(admin,/noindex,nofollow,noarchive/);
-  assert.match(robots,/Disallow: \/admin/);
-  assert.doesNotMatch(home,/href=["']\/admin/);
+  assert.doesNotMatch(robots,/centraly/);
+  await assert.rejects(fs.access(path.join(base,"admin/index.html")),{code:"ENOENT"});
+  assert.doesNotMatch(home,/href=["']\/centraly/);
   assert.match(vercel,/X-Robots-Tag/);
   assert.doesNotMatch(admin,/GITHUB_ADMIN_TOKEN|ADMIN_EMAILS/);
 });
