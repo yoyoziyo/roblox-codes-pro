@@ -8,7 +8,7 @@
   "game": {
     "viewCodes": "Ver códigos",
     "copy": "Copiar",
-    "copied": "Copiado ✓",
+    "copied": "Copiado",
     "copiedToast": "Código {code} copiado",
     "noCodes": "Nenhum código ativo no momento.",
     "codeAvailability": "Sobre os códigos",

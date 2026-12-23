@@ -78,7 +78,7 @@ async function copyCode(text,button){
     const area=document.createElement("textarea");area.value=text;document.body.append(area);
     try{area.select();if(!document.execCommand("copy"))return}catch{return}finally{area.remove();button.focus()}
   }finally{delete button.dataset.copyPending}
-  const messages=window.gameCopyMessages||state.i18n?.game||{copied:"Copied ✓",copiedToast:"Code {code} copied"};
+  const messages=window.gameCopyMessages||state.i18n?.game||{copied:"Copied",copiedToast:"Code {code} copied"};
   button.dataset.copyLabel=button.textContent;
   button.textContent=messages.copied;
   button.classList.add("copied");
