@@ -432,6 +432,6 @@ test("assets compartilhados estão otimizados e não há arquivos antigos",()=>{
   assert.equal(fs.existsSync(path.join(root,"public/assets/ui/icon.webp")),false);
   assert.equal(fs.existsSync(path.join(root,"img")),false);
   assert.equal(read("game-page.js").includes("/assets/ui/copy.webp"),false);
-  assert.ok(read("game-page.js").includes('icon.src="/assets/ui/code-item.webp"'));
+  assert.ok(read("scripts/generate-pages.js").includes('src="/assets/ui/code-item.webp"'));
 });
 

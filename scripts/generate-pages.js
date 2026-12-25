@@ -29,7 +29,7 @@ function renderGuide({copy,title,guide,robloxUrl}){
 }
 
 function render(template,values){
-  return template.replace(/\{\{([A-Z_]+)\}\}/g,(match,key)=>["STRUCTURED_DATA","GUIDE_CONTENT","EN_CURRENT","PT_CURRENT"].includes(key)?values[key]:escapeHtml(values[key]));
+  return template.replace(/\{\{([A-Z_]+)\}\}/g,(match,key)=>["CODE_ROWS","COMMUNITY_HIDDEN","STRUCTURED_DATA","GUIDE_CONTENT","EN_CURRENT","PT_CURRENT"].includes(key)?values[key]:escapeHtml(values[key]));
 }
 
 export async function generateGamePages(){
@@ -73,6 +73,14 @@ export async function generateGamePages(){
       };
       values.SHARE_LABEL=locale==="pt-BR"?"Compartilhar esta página":"Share this page";
       values.SHARED_LABEL=locale==="pt-BR"?"Link copiado":"Link copied";
+      const messages=JSON.parse(await fs.readFile(path.join(root,"data/i18n",locale+".json"),"utf8")).game;
+      const codes=noActive||noSystem?[]:game.codes;
+      values.COMMUNITY_HIDDEN=codes.length?"":" hidden";
+      if(!codes.length)values.ACTIVE_CODES=noSystem?messages.noCodeSystemTitle:messages.noActiveCodesTitle;
+      values.CODE_ROWS=codes.length?codes.map(value=>{
+        const code=escapeHtml(value),label=escapeHtml(messages.copy);
+        return `<div class="code-row"><div class="code-copy-group"><img class="code-icon" src="/assets/ui/code-item.webp" alt=""><div class="code-info"><code class="code-value">${code}</code></div><button type="button" class="copy-button" aria-label="${label} ${code}" aria-pressed="false">${label}</button></div></div>`;
+      }).join(""):`<div class="codes-empty"><p>${escapeHtml((noSystem?messages.noCodeSystemDescription:messages.noActiveCodesDescription).replace("{game}",title))}</p></div>`;
       const output=render(template,values);
       if(output.includes("{{"))throw new Error(`Token não resolvido em ${game.slug} (${locale})`);
       const target=path.join(root,copy.dir,"games",`${game.slug}.html`);

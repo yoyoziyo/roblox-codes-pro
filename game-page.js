@@ -5,6 +5,16 @@ const gameLocale=document.documentElement.lang==="pt-BR"?"pt-BR":"en";
 const gameById=id=>document.getElementById(id);
 document.addEventListener("DOMContentLoaded",async()=>{
   document.querySelectorAll(".shared-art img").forEach(image=>image.addEventListener("error",()=>image.parentElement.hidden=true,{once:true}));
+  const list=gameById("active-code-list");
+  list.addEventListener("click",event=>{
+    const button=event.target.closest(".copy-button");
+    if(button)window.copyCode(button.closest(".code-row").querySelector("code").textContent,button);
+  });
+  for(const icon of list.querySelectorAll(".code-icon")){
+    const fallback=()=>{icon.src="/assets/ui/logo.webp"};
+    if(icon.complete&&!icon.naturalWidth)fallback();
+    else icon.addEventListener("error",fallback,{once:true});
+  }
   if(!gameSlug)return;
   try{
     const localeFile=gameLocale==="pt-BR"?"pt-BR":"en";
@@ -22,16 +32,7 @@ function renderGame(game,translation,messages){
   gameById("game-cover").src=image;gameById("game-cover").alt=`${translation.title}`;
   const codeStatus=game.codeStatus||"active";
   if(codeStatus!=="no-code-system")gameById("codes-link").textContent=codeStatus==="active"?`${messages.viewCodes} (${activeCodes.length})`:messages.codeAvailability;gameById("roblox-link").href=game.robloxUrl;
-  renderCodes(activeCodes,messages,codeStatus,translation.title);renderList("game-tips",translation.tips);renderTutorial(game,translation);
-}
-function renderCodes(codes,messages,status,title){
-  const container=gameById("active-code-list");container.replaceChildren();
-  const heading=gameById("codes-section-title"),community=gameById("codes-community");
-  if(status!=="active"||!codes.length){
-    const noSystem=status==="no-code-system";heading.textContent=noSystem?messages.noCodeSystemTitle:messages.noActiveCodesTitle;community.hidden=true;
-    const empty=document.createElement("div");empty.className="codes-empty";const strong=document.createElement("strong");strong.textContent=noSystem?messages.noCodeSystemTitle:messages.noActiveCodesTitle;const text=document.createElement("p");text.textContent=(noSystem?messages.noCodeSystemDescription:messages.noActiveCodesDescription).replace("{game}",title);empty.append(strong,text);container.append(empty);return
-  }
-  codes.forEach(value=>{const row=document.createElement("div");row.className="code-row";const group=document.createElement("div");group.className="code-copy-group";const icon=document.createElement("img");icon.className="code-icon";icon.src="/assets/ui/code-item.webp";icon.alt="";icon.addEventListener("error",()=>{icon.src="/assets/ui/logo.webp"},{once:true});const info=document.createElement("div");info.className="code-info";const code=document.createElement("code");code.className="code-value";code.textContent=value;info.append(code);const button=document.createElement("button");button.className="copy-button";button.type="button";button.textContent=messages.copy;button.setAttribute("aria-label",`${messages.copy} ${value}`);button.addEventListener("click",()=>window.copyCode(value,button));group.append(icon,info,button);row.append(group);container.append(row)});
+  renderList("game-tips",translation.tips);renderTutorial(game,translation);
 }
 function renderList(id,items=[]){const container=gameById(id);container.replaceChildren();items.forEach(text=>{const item=document.createElement("li");item.textContent=text;container.append(item)})}
 function renderTutorial(game,translation){

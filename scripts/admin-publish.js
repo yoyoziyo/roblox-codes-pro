@@ -1,3 +1,4 @@
+import {validWebp} from "./tutorial-image.js";
 import fs from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath,pathToFileURL} from "node:url";
@@ -52,6 +53,22 @@ export async function applyAdminPublication(payload,{base=root}={}){
   }
   const game=normalizeAdminGame(payload.game);
   if(game.slug!==payload.slug)throw new Error("O slug do cadastro não corresponde à publicação.");
+  const dir=path.join(base,"public/assets/games",game.slug);
+  const target=path.join(dir,"redeem-tutorial.webp");
+  if(payload.tutorialSha){
+    if(!/^[a-f0-9]{40}$/.test(payload.tutorialSha))throw new Error("Imagem inválida.");
+    const response=await fetch("https://api.github.com/repos/"+process.env.GITHUB_REPOSITORY+"/git/blobs/"+payload.tutorialSha,{
+      headers:{Authorization:"Bearer "+process.env.GH_TOKEN},signal:AbortSignal.timeout(20000)
+    });
+    if(!response.ok)throw new Error("Falha ao recuperar a imagem.");
+    const image=Buffer.from((await response.json()).content,"base64");
+    if(!validWebp(image))throw new Error("Imagem inválida.");
+    await fs.mkdir(dir,{recursive:true});
+    await fs.writeFile(target,image);
+    game.assets.redeemTutorial="/assets/games/"+game.slug+"/redeem-tutorial.webp";
+  }else if(!game.assets.redeemTutorial && payload.removeTutorial){
+    await fs.rm(target,{force:true});
+  }
   const now=new Date().toISOString(),noCodes=game.codeStatus==="no-code-system";
   const indexEntry={slug:game.slug,icon:game.assets.icon,status:"active",lastUpdated:now,authorId:payload.authorId,codeStatus:game.codeStatus,translations:{en:{title:game.translations.en.title,description:noCodes?`${game.translations.en.title} gameplay guide with progression, mechanics, resources, and practical tips.`:`Active ${game.translations.en.title} codes, gameplay tips, and redemption instructions.`},"pt-BR":{title:game.translations["pt-BR"].title,description:noCodes?`Guia de ${game.translations["pt-BR"].title} com progressão, mecânicas, recursos e dicas práticas.`:`Códigos ativos de ${game.translations["pt-BR"].title}, dicas de jogo e instruções de resgate.`}}};
   if(position>=0)index.games[position]={...index.games[position],...indexEntry};else index.games.push(indexEntry);

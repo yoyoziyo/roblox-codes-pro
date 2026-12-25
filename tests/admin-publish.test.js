@@ -42,6 +42,39 @@ test("admin publication writes game and attributes index entry",async()=>{
   assert.ok(index.games[0].lastUpdated);
 });
 
+test("shared tutorial upload, removal and invalid file rejection",async t=>{
+  const base=await fs.mkdtemp(path.join(os.tmpdir(),"67codes-image-"));
+  await fs.mkdir(path.join(base,"data"));
+  await fs.writeFile(path.join(base,"data/index.json"),'{"games":[]}');
+  let image=await fs.readFile("public/assets/ui/code-item.webp");
+  t.mock.method(globalThis,"fetch",async()=>Response.json({content:image.toString("base64")}));
+  const payload={action:"upsert",slug:sample.slug,game:sample,authorId:"yoite",tutorialSha:"a".repeat(40)};
+  await applyAdminPublication(payload,{base});
+  const saved=JSON.parse(await fs.readFile(path.join(base,"data/games/test-game.json")));
+  assert.equal(saved.assets.redeemTutorial,"/assets/games/test-game/redeem-tutorial.webp");
+  const target=path.join(base,"public",saved.assets.redeemTutorial);
+  assert.deepEqual(await fs.readFile(target),image);
+  image=Buffer.from("not an image");
+  await assert.rejects(applyAdminPublication(payload,{base}),/Imagem inválida/);
+  await applyAdminPublication({...payload,tutorialSha:null,removeTutorial:true},{base});
+  await assert.rejects(fs.access(target),{code:"ENOENT"});
+});
+
+test("initial HTML includes the complete code list in both languages",async()=>{
+  const {games}=JSON.parse(await fs.readFile("data/index.json"));
+  for(const {slug,status} of games){
+    if(status!=="active")continue;
+    const game=JSON.parse(await fs.readFile("data/games/"+slug+".json"));
+    for(const lang of ["en","pt-br"]){
+      const html=await fs.readFile(lang+"/games/"+slug+".html","utf8");
+      assert.doesNotMatch(html,/Loading codes|Carregando códigos/);
+      const rows=[...html.matchAll(/<code class="code-value">([^<]*)<\/code>/g)].map(m=>m[1]);
+      const escape=s=>s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
+      assert.deepEqual(rows,game.codeStatus==="active"?game.codes.map(escape):[],slug);
+    }
+  }
+});
+
 test("admin panel is private, unlinked and excluded from indexing",async()=>{
   const base=path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(.:)/,"$1")),"..");
   const [admin,robots,home,vercel]=await Promise.all([

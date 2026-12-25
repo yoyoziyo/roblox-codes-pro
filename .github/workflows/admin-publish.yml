@@ -29,6 +29,7 @@ jobs:
       - name: Validate and apply editorial change
         id: content
         env:
+          GH_TOKEN: ${{ github.token }}
           ADMIN_PAYLOAD: ${{ toJson(github.event.client_payload) }}
         run: node scripts/admin-publish.js
 
