@@ -82,8 +82,17 @@ dialog.oc-spotlight{width:min(1080px,93vw);max-height:90dvh;margin:auto;padding:
  .oc-info b{min-height:50px}
 }
 @media(prefers-reduced-motion:no-preference){
- .oc-spotlight[open]{animation:oc-enter .36s cubic-bezier(.18,.8,.2,1)}
- .oc-spotlight[open]::backdrop{animation:oc-fade .3s ease-out}
- @keyframes oc-enter{from{opacity:0;transform:translateY(12px) scale(.89)}}
- @keyframes oc-fade{from{opacity:0}}
+ .oc-spotlight[open]{animation:oc-enter .4s cubic-bezier(.16,1,.3,1)}
+ .oc-spotlight[open]::backdrop{animation:oc-fade .32s ease-out}
+ .oc-spotlight[open].leaving{animation:oc-exit .21s ease-in forwards;pointer-events:none}
+ .oc-spotlight[open].leaving::backdrop{animation:oc-out .21s ease-in forwards}
+ @keyframes oc-enter{from{opacity:0;transform:translateY(16px) scale(.91)}}
+ @keyframes oc-fade{from{opacity:0;backdrop-filter:blur(0)}}
+ @keyframes oc-exit{to{opacity:0;transform:translateY(8px) scale(.95)}}
+ @keyframes oc-out{to{opacity:0;backdrop-filter:blur(0)}}
+ .oc-spotlight .lightbox-close{transition:transform .16s ease}
+ .oc-spotlight .lightbox-close:hover{transform:scale(1.1)}
+ .oc-spotlight .lightbox-close:active{transform:scale(.92)}
 }
+dialog.oc-spotlight:focus{outline:none}
+.oc-spotlight .lightbox-close:focus-visible{outline:2px solid #d8c4ff;outline-offset:-5px;border-radius:13px}

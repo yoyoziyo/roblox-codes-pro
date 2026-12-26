@@ -80,7 +80,8 @@ function showSpotlight(slot,campaign){
   const dialog=document.createElement("dialog");
   dialog.className="oc-spotlight";
   dialog.setAttribute("aria-label","Outfits Central");
-  dialog.innerHTML=`<button type="button" class="lightbox-close" autofocus></button>
+  dialog.autofocus=true;
+  dialog.innerHTML=`<button type="button" class="lightbox-close"></button>
     <a target="_blank" rel="noopener noreferrer sponsored">
       <div class="oc-art"><img alt="" width="1183" height="481"></div>
       <div class="oc-info"><small></small><strong>Outfits Central [OC]</strong>
@@ -90,12 +91,21 @@ function showSpotlight(slot,campaign){
     </a>`;
   const close=dialog.querySelector("button"),link=dialog.querySelector("a"),img=dialog.querySelector("img");
   close.ariaLabel=pt?"Fechar":"Close";
-  close.onclick=()=>dialog.close();
-  dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+  function dismiss(){
+    if(!dialog.open||dialog.classList.contains("leaving"))return;
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches)return dialog.close();
+    dialog.classList.add("leaving");
+    const finish=()=>{if(dialog.open)dialog.close()};
+    dialog.addEventListener("animationend",e=>{if(e.animationName==="oc-exit")finish()});
+    setTimeout(finish,280);
+  }
+  close.onclick=dismiss;
+  dialog.oncancel=e=>{e.preventDefault();dismiss()};
+  dialog.onclick=e=>{if(e.target===dialog)dismiss()};
   dialog.onclose=()=>dialog.remove();
   link.href=campaign.url;
   link.querySelector("small").textContent=pt?"Nosso jogo":"Our game";
-  link.onclick=()=>setTimeout(()=>dialog.close(),0);
+  link.onclick=()=>setTimeout(dismiss,0);
   img.onload=()=>{
     if(document.hidden||document.querySelector("dialog[open]")||location.hash||
       window.scrollY>40||slot.querySelector('ins:not([data-ad-status="unfilled"])'))return;
