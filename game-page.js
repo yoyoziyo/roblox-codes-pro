@@ -43,6 +43,8 @@ function renderTutorial(game,translation){
 function setupTutorialImage(source,alt){
   const image=gameById("redeem-tutorial-image");const button=gameById("redeem-tutorial-open");const lightbox=gameById("tutorial-lightbox");const largeImage=gameById("tutorial-lightbox-image");const close=gameById("tutorial-lightbox-close");
   if(!source)return;
+  // A hidden button never enters the viewport to trigger a lazy image load.
+  image.loading="eager";
   image.alt=alt;image.addEventListener("load",()=>{button.hidden=false},{once:true});image.addEventListener("error",()=>{button.hidden=true},{once:true});image.src=source;
   button.addEventListener("click",()=>{largeImage.src=image.currentSrc||image.src;largeImage.alt=image.alt;if(typeof lightbox.showModal==="function")lightbox.showModal()});
   close.addEventListener("click",()=>lightbox.close());lightbox.addEventListener("click",event=>{if(event.target===lightbox)lightbox.close()});
