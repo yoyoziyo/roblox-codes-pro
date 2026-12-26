@@ -193,7 +193,7 @@
       "icon": "/assets/games/protect-the-house-from-monsters/icon.webp",
       "status": "active",
       "codeStatus": "active",
-      "lastUpdated": "2026-09-19T01:00:00.000Z",
+      "lastUpdated": "2026-12-26T01:40:19.805Z",
       "translations": {
         "en": {
           "title": "Protect The House From Monsters",
@@ -203,7 +203,8 @@
           "title": "Protect The House From Monsters",
           "description": "Códigos ativos de Protect The House From Monsters, dicas de jogo e instruções de resgate."
         }
-      }
+      },
+      "authorId": "yoite"
     },
     {
       "slug": "99-nights-in-the-forest",

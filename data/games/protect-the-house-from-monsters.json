@@ -13,6 +13,11 @@
   },
   "codeStatus": "active",
   "codes": [
+    "Winter",
+    "Hallows",
+    "Initiate",
+    "STYLESAREHERE",
+    "NEEDCOINS",
     "WORLD3",
     "TRAINSSS"
   ],
@@ -25,6 +30,12 @@
         "Explore the map to find hidden weapons that can strengthen your defense.",
         "Work with other players to protect the house more effectively."
       ],
+      "guide": {
+        "introduction": "",
+        "progression": [],
+        "mechanics": [],
+        "resources": []
+      },
       "tutorials": {
         "redeem": {
           "title": "How to redeem codes in Protect The House From Monsters",
@@ -36,12 +47,6 @@
           ],
           "imageAlt": "Protect The House From Monsters code redemption tutorial"
         }
-      },
-      "guide": {
-        "introduction": "",
-        "progression": [],
-        "mechanics": [],
-        "resources": []
       }
     },
     "pt-BR": {
@@ -52,6 +57,12 @@
         "Explore o mapa para encontrar armas escondidas que facilitarão sua defesa.",
         "Jogue em equipe para proteger o local com mais eficiência."
       ],
+      "guide": {
+        "introduction": "",
+        "progression": [],
+        "mechanics": [],
+        "resources": []
+      },
       "tutorials": {
         "redeem": {
           "title": "Como resgatar códigos em Protect The House From Monsters",
@@ -61,14 +72,8 @@
             "Role até o final da loja para encontrar o campo ENTER CODE.",
             "Digite um código ativo e confirme o resgate."
           ],
-          "imageAlt": "Tutorial de resgate de códigos em Protect The House From Monsters"
+          "imageAlt": "Tutorial de códigos de Protect The House From Monsters"
         }
-      },
-      "guide": {
-        "introduction": "",
-        "progression": [],
-        "mechanics": [],
-        "resources": []
       }
     }
   }
