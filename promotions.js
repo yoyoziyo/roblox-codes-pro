@@ -1,6 +1,5 @@
-// Only add links created for this site in Roblox Creator Hub.
 const campaigns = [
-  {id:"outfits-central-01", title:"Outfits Central", url:""}
+  {id:"outfits-central-01", title:"Outfits Central [OC]", url:"https://www.roblox.com/games/119452074842123/"}
 ];
 // Numeric display unit ID, not the AdSense publisher ID. Empty = house ads only.
 const displayUnit = "";
@@ -81,15 +80,22 @@ function showSpotlight(slot,campaign){
   const dialog=document.createElement("dialog");
   dialog.className="oc-spotlight";
   dialog.setAttribute("aria-label","Outfits Central");
-  dialog.innerHTML='<button type="button" class="lightbox-close" autofocus></button><a target="_blank" rel="noopener sponsored"><img alt="Outfits Central"><span><small></small><strong></strong></span></a>';
+  dialog.innerHTML=`<button type="button" class="lightbox-close" autofocus></button>
+    <a target="_blank" rel="noopener noreferrer sponsored">
+      <div class="oc-art"><img alt="" width="1183" height="481"></div>
+      <div class="oc-info"><small></small><strong>Outfits Central [OC]</strong>
+        <span>${pt?"Por":"By"} Outfits Central.</span>
+        <b><svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M5 3.6Q5 1.8 6.6 2.7L21 11.1Q22.5 12 21 12.9L6.6 21.3Q5 22.2 5 20.4Z"/></svg>${pt?"Jogar no Roblox":"Play on Roblox"}</b>
+      </div>
+    </a>`;
   const close=dialog.querySelector("button"),link=dialog.querySelector("a"),img=dialog.querySelector("img");
   close.ariaLabel=pt?"Fechar":"Close";
   close.onclick=()=>dialog.close();
   dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
   dialog.onclose=()=>dialog.remove();
   link.href=campaign.url;
-  link.querySelector("small").textContent=pt?"Nosso jogo · Outfits Central":"Our game · Outfits Central";
-  link.querySelector("strong").textContent=pt?"Jogar no Roblox ↗":"Play on Roblox ↗";
+  link.querySelector("small").textContent=pt?"Nosso jogo":"Our game";
+  link.onclick=()=>setTimeout(()=>dialog.close(),0);
   img.onload=()=>{
     if(document.hidden||document.querySelector("dialog[open]")||location.hash||
       window.scrollY>40||slot.querySelector('ins:not([data-ad-status="unfilled"])'))return;
@@ -98,7 +104,7 @@ function showSpotlight(slot,campaign){
     track(link,campaign,slot);
     try{sessionStorage.setItem(key,"1")}catch{}
   };
-  img.src="/assets/promos/"+campaign.id+".webp";
+  img.src="/assets/promos/oc-preview.png";
 }
 
 if(typeof document !== "undefined"){
