@@ -1,5 +1,5 @@
 const campaigns = [
-  {id:"outfits-central-01", title:"Outfits Central [OC]", url:"https://www.roblox.com/games/119452074842123/"}
+  {id:"outfits-central-01", title:"Outfits Central [OC]", url:"https://www.roblox.com/join/ztfin"}
 ];
 // Numeric display unit ID, not the AdSense publisher ID. Empty = house ads only.
 const displayUnit = "";
@@ -10,7 +10,8 @@ export function chooseCampaign(list, slug, random = Math.random){
     try {
       const link = new URL(item.url);
       return link.protocol === "https:" && /^(www\.)?roblox\.com$/.test(link.hostname)
-        && (/^\/games\/\d+/.test(link.pathname) || (link.pathname === "/share" && link.searchParams.get("code")));
+        && (/^\/join\/[a-z0-9_-]+\/?$/i.test(link.pathname) ||
+            /^\/games\/\d+/.test(link.pathname) || (link.pathname === "/share" && link.searchParams.get("code")));
     } catch { return false; }
   });
   return eligible[Math.floor(random()*eligible.length)];

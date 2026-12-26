@@ -2,6 +2,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {chooseCampaign,mountPromotion} from "../promotions.js";
 
+test("Roblox join campaigns require a code and the official domain",()=>{
+  const pick=url=>chooseCampaign([{id:"oc",url}],"game")?.url;
+  const url="https://www.roblox.com/join/ztfin";
+  assert.equal(pick(url),url);
+  assert.equal(pick("https://www.roblox.com/join/"),undefined);
+  assert.equal(pick("https://roblox.com.example/join/ztfin"),undefined);
+});
+
 test("Only configured Roblox campaigns rotate, excluding the current game",()=>{
   const first={id:"first",url:"https://www.roblox.com/share?code=test&type=ExperienceDetails"};
   const second={id:"second",url:"https://www.roblox.com/games/123"};
