@@ -1,4 +1,5 @@
 import {validWebp} from "./tutorial-image.js";
+import {updateExpired} from "./expired.js";
 import fs from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath,pathToFileURL} from "node:url";
@@ -52,6 +53,7 @@ export async function applyAdminPublication(payload,{base=root}={}){
     return {slug:payload.slug,action:"archive"};
   }
   const game=normalizeAdminGame(payload.game);
+  if(position>=0)updateExpired(JSON.parse(await fs.readFile(path.join(base,"data/games",game.slug+".json"),"utf8")),game);
   if(game.slug!==payload.slug)throw new Error("O slug do cadastro não corresponde à publicação.");
   const dir=path.join(base,"public/assets/games",game.slug);
   const target=path.join(dir,"redeem-tutorial.webp");

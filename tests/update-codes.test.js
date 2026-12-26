@@ -35,7 +35,7 @@ test("atualiza somente códigos e executa geração e testes",async()=>{
       generatePages:async()=>{generated++},testRunner:async()=>{tested++}
     });
     const updated=JSON.parse(await fs.readFile(gamePath,"utf8"));
-    assert.deepEqual(updated,{...original,codeStatus:"active",codes:["KEEP","NEW"]});
+    assert.deepEqual(updated,{...original,codeStatus:"active",codes:["KEEP","NEW"],expiredCodes:["OLD"]});
     const updatedIndex=JSON.parse(await fs.readFile(path.join(temporaryRoot,"data/index.json"),"utf8"));
     assert.equal(updatedIndex.games[0].codeStatus,"active");
     assert.ok(updatedIndex.games[0].lastUpdated);

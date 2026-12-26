@@ -81,6 +81,9 @@ export async function generateGamePages(){
         const code=escapeHtml(value),label=escapeHtml(messages.copy);
         return `<div class="code-row"><div class="code-copy-group"><img class="code-icon" src="/assets/ui/code-item.webp" alt=""><div class="code-info"><code class="code-value">${code}</code></div><button type="button" class="copy-button" aria-label="${label} ${code}" aria-pressed="false">${label}</button></div></div>`;
       }).join(""):`<div class="codes-empty"><p>${escapeHtml((noSystem?messages.noCodeSystemDescription:messages.noActiveCodesDescription).replace("{game}",title))}</p></div>`;
+      if(!noSystem&&game.expiredCodes?.length){
+        values.CODE_ROWS+=`<p class="expired-list"><strong>${locale==="pt-BR"?"Códigos expirados":"Expired codes"}:</strong> ${game.expiredCodes.map(escapeHtml).join(", ")}</p>`;
+      }
       const output=render(template,values);
       if(output.includes("{{"))throw new Error(`Token não resolvido em ${game.slug} (${locale})`);
       const target=path.join(root,copy.dir,"games",`${game.slug}.html`);

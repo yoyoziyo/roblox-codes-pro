@@ -22,7 +22,8 @@ test("todos os jogos seguem o template e têm as duas traduções",()=>{
   assert.ok(files.length>0);
   for(const file of files){
     const game=readJson(`data/games/${file}`);
-    assert.deepEqual(Object.keys(game).sort(),Object.keys(template).sort());
+    assert.deepEqual(Object.keys(game).filter(k=>k!=="expiredCodes").sort(),Object.keys(template).sort());
+    if(game.expiredCodes)assert.ok(game.expiredCodes.every(c=>typeof c==="string"&&!game.codes.includes(c)));
     assert.deepEqual(Object.keys(game.assets).sort(),Object.keys(template.assets).sort());
     assert.deepEqual(Object.keys(game.assetSync).sort(),Object.keys(template.assetSync).sort());
     for(const locale of ["en","pt-BR"]){

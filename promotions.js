@@ -1,7 +1,6 @@
 // Only add links created for this site in Roblox Creator Hub.
 const campaigns = [
-  {id:"outfits-central", title:"Outfits Central", url:""},
-  {id:"animation-packs", title:"Animation Packs", url:""}
+  {id:"outfits-central-01", title:"Outfits Central", url:""}
 ];
 // Numeric display unit ID, not the AdSense publisher ID. Empty = house ads only.
 const displayUnit = "";
@@ -34,6 +33,7 @@ function track(card, campaign, slot){
 }
 
 function houseBanner(slot, campaign){
+  if(campaign.id.startsWith("outfits-central-"))return showSpotlight(slot,campaign);
   const pt = document.documentElement.lang === "pt-BR";
   const card = document.createElement("a");
   card.className = "house-banner";
@@ -72,6 +72,33 @@ export function mountPromotion(slot, campaign, unit){
   observer.observe(ad,{attributes:true,attributeFilter:["data-ad-status"]});
   slot.append(ad);
   (window.adsbygoogle ||= []).push({});
+}
+
+function showSpotlight(slot,campaign){
+  const key="67codes.oc.seen";
+  try{if(sessionStorage.getItem(key))return}catch{return}
+  const pt=document.documentElement.lang==="pt-BR";
+  const dialog=document.createElement("dialog");
+  dialog.className="oc-spotlight";
+  dialog.setAttribute("aria-label","Outfits Central");
+  dialog.innerHTML='<button type="button" class="lightbox-close" autofocus></button><a target="_blank" rel="noopener sponsored"><img alt="Outfits Central"><span><small></small><strong></strong></span></a>';
+  const close=dialog.querySelector("button"),link=dialog.querySelector("a"),img=dialog.querySelector("img");
+  close.ariaLabel=pt?"Fechar":"Close";
+  close.onclick=()=>dialog.close();
+  dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+  dialog.onclose=()=>dialog.remove();
+  link.href=campaign.url;
+  link.querySelector("small").textContent=pt?"Nosso jogo · Outfits Central":"Our game · Outfits Central";
+  link.querySelector("strong").textContent=pt?"Jogar no Roblox ↗":"Play on Roblox ↗";
+  img.onload=()=>{
+    if(document.hidden||document.querySelector("dialog[open]")||location.hash||
+      window.scrollY>40||slot.querySelector('ins:not([data-ad-status="unfilled"])'))return;
+    document.body.append(dialog);
+    dialog.showModal();
+    track(link,campaign,slot);
+    try{sessionStorage.setItem(key,"1")}catch{}
+  };
+  img.src="/assets/promos/"+campaign.id+".webp";
 }
 
 if(typeof document !== "undefined"){

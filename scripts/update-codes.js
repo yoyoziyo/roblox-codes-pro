@@ -107,7 +107,9 @@ export async function updateCodes(slug,options={}){
       return {changed:false,cancelled:true,...changes};
     }
 
+    const previous={...game};
     game.codes=nextCodes;game.codeStatus=nextCodes.length?"active":"no-active-codes";
+    updateExpired(previous,game);
     const indexGame=indexData.games.find(item=>item.slug===slug);if(!indexGame)throw new Error(`O jogo ${slug} não está registrado no índice.`);indexGame.codeStatus=game.codeStatus;indexGame.lastUpdated=new Date().toISOString();
     const updatedText=`${JSON.stringify(game,null,2)}\n`;
     try{
@@ -146,3 +148,4 @@ if(invoked){
   }catch(error){console.error(`\nErro: ${error.message}`);process.exitCode=1}
 }
 
+import {updateExpired} from "./expired.js";
