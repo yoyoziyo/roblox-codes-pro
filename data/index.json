@@ -4,18 +4,19 @@
       "slug": "catch-and-tame",
       "icon": "/assets/games/catch-and-tame/icon.webp",
       "status": "active",
-      "lastUpdated": "2026-09-18T15:00:00.000Z",
+      "lastUpdated": "2026-12-26T01:33:36.351Z",
       "translations": {
         "en": {
           "title": "Catch and Tame",
-          "description": "Active Catch and Tame codes and free rewards."
+          "description": "Active Catch and Tame codes, gameplay tips, and redemption instructions."
         },
         "pt-BR": {
           "title": "Catch and Tame",
-          "description": "Códigos ativos de Catch and Tame e recompensas gratuitas."
+          "description": "Códigos ativos de Catch and Tame, dicas de jogo e instruções de resgate."
         }
       },
-      "codeStatus": "active"
+      "codeStatus": "active",
+      "authorId": "yoite"
     },
     {
       "slug": "gakuran",

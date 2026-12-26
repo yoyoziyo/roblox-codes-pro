@@ -5,7 +5,7 @@
     "icon": "/assets/games/catch-and-tame/icon.webp",
     "banner": "https://tr.rbxcdn.com/180DAY-a65c7ec46f2818f4c3b70c90bbddc519/768/432/Image/Webp/noFilter",
     "thumbnail": "/assets/games/catch-and-tame/thumbnail.webp",
-    "redeemTutorial": ""
+    "redeemTutorial": "/assets/games/catch-and-tame/redeem-tutorial.webp"
   },
   "assetSync": {
     "icon": true,
@@ -37,6 +37,12 @@
         "Join our Discord community to receive code notifications.",
         "Redeem each code directly inside Catch and Tame on Roblox."
       ],
+      "guide": {
+        "introduction": "",
+        "progression": [],
+        "mechanics": [],
+        "resources": []
+      },
       "tutorials": {
         "redeem": {
           "title": "How to redeem codes in Catch and Tame",
@@ -49,12 +55,6 @@
           ],
           "imageAlt": "Catch and Tame code redemption tutorial"
         }
-      },
-      "guide": {
-        "introduction": "",
-        "progression": [],
-        "mechanics": [],
-        "resources": []
       }
     },
     "pt-BR": {
@@ -66,6 +66,12 @@
         "Entre na nossa comunidade do Discord para receber avisos de novos códigos.",
         "Resgate cada código diretamente dentro de Catch and Tame no Roblox."
       ],
+      "guide": {
+        "introduction": "",
+        "progression": [],
+        "mechanics": [],
+        "resources": []
+      },
       "tutorials": {
         "redeem": {
           "title": "Como resgatar códigos em Catch and Tame",
@@ -76,14 +82,8 @@
             "Copie um código ativo da lista acima e cole no campo indicado.",
             "Confirme o resgate. Se o código for válido, a recompensa será adicionada à sua conta."
           ],
-          "imageAlt": "Tutorial de resgate de códigos em Catch and Tame"
+          "imageAlt": "Tutorial de códigos de Catch and Tame"
         }
-      },
-      "guide": {
-        "introduction": "",
-        "progression": [],
-        "mechanics": [],
-        "resources": []
       }
     }
   }
