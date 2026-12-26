@@ -68,4 +68,17 @@ picker.onchange=async()=>{
     if(id===revision){picker.value="";status.textContent="Não foi possível converter. Use PNG, JPEG ou WebP até 10 MB. A imagem anterior foi mantida."}
   }finally{bitmap?.close();if(id===revision)converting=false}
 };
+import {initDiscovery} from "./discovery.js";
+initDiscovery(api,()=>games,row=>{
+  if(!gameForm.hidden&&!confirm("Abrir um novo cadastro? Alterações não salvas no formulário serão descartadas."))return false;
+  $("#new-game").click();
+  $('.tab[data-tab="basic"]').click();
+  const slug=row.nome.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||row.id;
+  field("slug").value=games.some(g=>g.slug===slug)?slug+"-"+row.id:slug;
+  field("titlePt").value=field("titleEn").value=row.nome;
+  field("robloxUrl").value="https://www.roblox.com/games/"+row.id;
+  if(row.stage==="Sem sistema")field("codeStatus").value="no-code-system";
+  if(row.stage==="Sem códigos ativos")field("codeStatus").value="no-active-codes";
+  return true;
+});
 boot().catch(()=>setMessage($("#login-message"),"Não foi possível carregar o painel.","error"));

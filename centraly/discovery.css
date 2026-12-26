@@ -1,0 +1,12 @@
+.dashboard-grid[hidden],#queue[hidden],#charts-file[hidden]{display:none!important}
+.switcher,.queue-bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:18px 0}
+.switcher button[aria-pressed=false]{background:#25262c;color:#c2c4ce}
+.queue-bar>div{margin-right:auto}.queue-bar input{flex:2 1 240px}.queue-bar select{flex:1 1 175px}
+#queue p:not(.eyebrow),#candidates small{color:#b4b6c0;font-size:13px}
+#candidates>div{display:grid;grid-template-columns:minmax(0,1fr) 185px auto auto;gap:18px;align-items:center;padding:16px 0;border-bottom:1px solid #36373f}
+#candidates small{display:block;margin-top:5px}
+#candidates strong{overflow-wrap:anywhere}
+#candidates a{color:#dee1ff;font-size:14px;text-decoration:none}
+#candidates a:hover{text-decoration:underline}
+#candidates select,.queue-bar select{background:#16171b;color:white;padding:10px;border-radius:9px;border:1px solid #41424d}
+@media(max-width:780px){#candidates>div{grid-template-columns:1fr auto;gap:12px}#candidates>div>div,#candidates select{grid-column:1/-1;width:100%}.switcher button{font-size:13px;padding:10px}}

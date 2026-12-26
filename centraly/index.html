@@ -12,6 +12,16 @@
     </section>
     <section class="dashboard" id="dashboard" hidden>
       <header class="admin-header"><div><img src="/assets/ui/logo.webp" alt="" class="header-logo"><span>Painel editorial</span></div><div><span id="admin-email"></span><button class="button-quiet" id="logout" type="button">Sair</button></div></header>
+      <link rel="stylesheet" href="/centraly/discovery.css">
+      <nav class="switcher"><button id="edit-mode" aria-pressed="true">Meus jogos</button><button id="discover" aria-pressed="false">Descobrir jogos</button></nav>
+      <section id="queue" class="editor-card" hidden>
+        <div class="queue-bar"><div><p class="eyebrow">ROBLOX CHARTS</p><h2>Descobrir jogos</h2></div>
+        <button class="button-quiet" id="backup">Exportar fila</button><button id="import">Importar JSON</button><input id="charts-file" type="file" accept=".json" hidden></div>
+        <p>As marcações e novas importações ficam neste navegador. Exporte a fila para levar seu progresso a outro dispositivo.</p>
+        <div class="queue-bar"><input id="find" type="search" placeholder="Buscar jogo, gênero ou ID" aria-label="Pesquisar candidatos"><select id="category" aria-label="Categoria"><option value="">Todas as categorias</option></select><select id="stage" aria-label="Status"><option value="">Todos os status</option></select></div>
+        <p id="queue-note" role="status"></p><strong id="count"></strong><div id="candidates"></div>
+        <div class="queue-bar"><button id="prev" class="button-quiet">Anterior</button><span id="page"></span><button id="next" class="button-quiet">Próxima</button></div>
+      </section>
       <div class="dashboard-grid">
         <aside class="game-sidebar"><div class="sidebar-head"><div><p class="eyebrow">CONTEÚDO</p><h2>Jogos</h2></div><button id="new-game" type="button">+ Novo</button></div><input id="game-search" type="search" placeholder="Pesquisar jogo..."><div class="game-list" id="game-list"></div></aside>
         <section class="editor-card">
