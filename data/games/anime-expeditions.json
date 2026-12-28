@@ -11,8 +11,12 @@
     "icon": true,
     "thumbnail": false
   },
-  "codeStatus": "no-active-codes",
-  "codes": [],
+  "codeStatus": "active",
+  "codes": [
+    "happyhalloween",
+    "levelzero",
+    "sevengardens"
+  ],
   "translations": {
     "en": {
       "title": "Anime Expeditions",
@@ -23,6 +27,12 @@
         "Complete Story, Challenges, Infinite Towers, and Expeditions to earn resources.",
         "Upgrade your units, reroll traits, and equip special items as you progress."
       ],
+      "guide": {
+        "introduction": "",
+        "progression": [],
+        "mechanics": [],
+        "resources": []
+      },
       "tutorials": {
         "redeem": {
           "title": "How to redeem codes in Anime Expeditions",
@@ -35,12 +45,6 @@
           ],
           "imageAlt": "Anime Expeditions code redemption tutorial"
         }
-      },
-      "guide": {
-        "introduction": "",
-        "progression": [],
-        "mechanics": [],
-        "resources": []
       }
     },
     "pt-BR": {
@@ -52,6 +56,12 @@
         "Complete História, Desafios, Torres Infinitas e Expedições para conseguir recursos.",
         "Evolua suas unidades, role novos atributos e equipe itens especiais conforme avança."
       ],
+      "guide": {
+        "introduction": "",
+        "progression": [],
+        "mechanics": [],
+        "resources": []
+      },
       "tutorials": {
         "redeem": {
           "title": "Como resgatar códigos em Anime Expeditions",
@@ -62,14 +72,8 @@
             "Selecione Redeem Codes e cole um código ativo da lista acima.",
             "Confirme o resgate e verifique se a recompensa foi adicionada à sua conta."
           ],
-          "imageAlt": "Tutorial de resgate de códigos em Anime Expeditions"
+          "imageAlt": "Tutorial de códigos de Anime Expeditions"
         }
-      },
-      "guide": {
-        "introduction": "",
-        "progression": [],
-        "mechanics": [],
-        "resources": []
       }
     }
   }
