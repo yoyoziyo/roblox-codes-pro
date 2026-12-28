@@ -13,13 +13,28 @@
   },
   "codeStatus": "active",
   "codes": [
-    "UPDATE1",
-    "WEEKENDBUFFS",
-    "15KCCU",
-    "COURAGE",
-    "LOVETHISGAME",
-    "RAIDTIME",
-    "LOOTR"
+    "UPDATE55",
+    "TOWERASCENSION",
+    "PHANTOMVAULT",
+    "UPDATE5",
+    "ARSENALCRAWL",
+    "THANKSFORWAITING",
+    "UPDATE4",
+    "VASTO",
+    "HOLLOWREALM",
+    "UPDATE3.5",
+    "OKAMI",
+    "EXPEDITION",
+    "SLIME",
+    "UPDATE3",
+    "SLAYER",
+    "UPDATE2_5",
+    "HAWK",
+    "PAYLOAD",
+    "TORUS",
+    "UPDATE2",
+    "NECROMANCER",
+    "MOONWITCH"
   ],
   "translations": {
     "en": {
@@ -30,6 +45,12 @@
         "Keep your equipment upgraded using the gold earned during dungeon runs.",
         "Redeem active codes to obtain free luck potions and chest keys."
       ],
+      "guide": {
+        "introduction": "",
+        "progression": [],
+        "mechanics": [],
+        "resources": []
+      },
       "tutorials": {
         "redeem": {
           "title": "How to redeem codes in Dungeon Lootr",
@@ -41,12 +62,6 @@
           ],
           "imageAlt": "Dungeon Lootr code redemption tutorial"
         }
-      },
-      "guide": {
-        "introduction": "",
-        "progression": [],
-        "mechanics": [],
-        "resources": []
       }
     },
     "pt-BR": {
@@ -57,6 +72,12 @@
         "Mantenha seus equipamentos sempre atualizados utilizando o ouro obtido nas explorações.",
         "Resgate os códigos ativos para conseguir poções de sorte e chaves de baú sem custo."
       ],
+      "guide": {
+        "introduction": "",
+        "progression": [],
+        "mechanics": [],
+        "resources": []
+      },
       "tutorials": {
         "redeem": {
           "title": "Como resgatar códigos em Dungeon Lootr",
@@ -66,15 +87,18 @@
             "Insira o código desejado na caixa de texto.",
             "Clique no botão de confirmação para resgatar os itens."
           ],
-          "imageAlt": "Tutorial de resgate de códigos em Dungeon Lootr"
+          "imageAlt": "Tutorial de códigos de Dungeon Lootr"
         }
-      },
-      "guide": {
-        "introduction": "",
-        "progression": [],
-        "mechanics": [],
-        "resources": []
       }
     }
-  }
+  },
+  "expiredCodes": [
+    "UPDATE1",
+    "WEEKENDBUFFS",
+    "15KCCU",
+    "COURAGE",
+    "LOVETHISGAME",
+    "RAIDTIME",
+    "LOOTR"
+  ]
 }
