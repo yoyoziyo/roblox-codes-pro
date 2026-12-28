@@ -13,9 +13,7 @@
   },
   "codeStatus": "active",
   "codes": [
-    "FARMING",
-    "FOOTBALLCUP",
-    "LABORATORY"
+    "COVEUPDATE"
   ],
   "translations": {
     "en": {
@@ -76,5 +74,10 @@
         }
       }
     }
-  }
+  },
+  "expiredCodes": [
+    "FARMING",
+    "FOOTBALLCUP",
+    "LABORATORY"
+  ]
 }
