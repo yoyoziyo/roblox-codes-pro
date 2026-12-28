@@ -13,6 +13,18 @@
   },
   "codeStatus": "active",
   "codes": [
+    "UPDATE12",
+    "BIOMES",
+    "Update11",
+    "UPDATE10",
+    "UPDATE8",
+    "100KCCU",
+    "50KCCU",
+    "UPDATE7",
+    "UPDATE6",
+    "400KLIKES",
+    "UPDATE5",
+    "250KLIKES",
     "100KLIKES",
     "40KCCU",
     "30KCCU",
@@ -35,6 +47,12 @@
         "Use rerolls on your team's most important characters.",
         "Make use of the money generated while you are offline."
       ],
+      "guide": {
+        "introduction": "",
+        "progression": [],
+        "mechanics": [],
+        "resources": []
+      },
       "tutorials": {
         "redeem": {
           "title": "How to redeem codes in Anime Dice",
@@ -44,14 +62,8 @@
             "Scroll to the Enter Code box.",
             "Enter a code and press Redeem."
           ],
-          "imageAlt": "Anime Dice code information"
+          "imageAlt": "Anime Dice code redemption tutorial"
         }
-      },
-      "guide": {
-        "introduction": "",
-        "progression": [],
-        "mechanics": [],
-        "resources": []
       }
     },
     "pt-BR": {
@@ -62,6 +74,12 @@
         "Use os rerolls nos personagens mais importantes da equipe.",
         "Aproveite o dinheiro gerado enquanto você está offline."
       ],
+      "guide": {
+        "introduction": "",
+        "progression": [],
+        "mechanics": [],
+        "resources": []
+      },
       "tutorials": {
         "redeem": {
           "title": "Como resgatar códigos em Anime Dice",
@@ -71,14 +89,8 @@
             "Role até a caixa Enter Code.",
             "Digite o código e pressione Redeem."
           ],
-          "imageAlt": "Informações sobre códigos de Anime Dice"
+          "imageAlt": "Tutorial de códigos de Anime Dice"
         }
-      },
-      "guide": {
-        "introduction": "",
-        "progression": [],
-        "mechanics": [],
-        "resources": []
       }
     }
   }
