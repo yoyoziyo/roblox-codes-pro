@@ -297,7 +297,7 @@
       "icon": "/assets/games/anime-vanguards/icon.webp",
       "status": "active",
       "codeStatus": "active",
-      "lastUpdated": "2026-09-18T23:30:00.000Z",
+      "lastUpdated": "2026-12-28T01:12:41.370Z",
       "translations": {
         "en": {
           "title": "Anime Vanguards",
@@ -307,7 +307,8 @@
           "title": "Anime Vanguards",
           "description": "Códigos ativos de Anime Vanguards, dicas de jogo e instruções de resgate."
         }
-      }
+      },
+      "authorId": "yoite"
     },
     {
       "slug": "dungeon-lootr",

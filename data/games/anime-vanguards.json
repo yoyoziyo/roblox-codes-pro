@@ -13,18 +13,38 @@
   },
   "codeStatus": "active",
   "codes": [
-    "SummerLeaving",
+    "2MilFavs",
+    "Finally",
+    "2ndAnniversary",
+    "TrueShadowMonarch",
+    "2ndAnniDay6",
+    "2ndAnniDay5",
+    "2ndAnniDay4",
+    "2ndAnniDay3",
+    "2ndAnniDay2",
+    "2ndAnniDay1",
     "Assault",
+    "SummerLeaving",
     "AnniNextHopefully",
+    "MiniUpd2",
     "Wrath",
     "Retribution",
-    "MiniUpd2",
-    "Prepare",
-    "Miniupdate1",
-    "2BVisits",
     "1DayDelay",
     "25thHour",
-    "LetTheLarpingBegin"
+    "LetTheLarpingBegin",
+    "WhoopsieDaisy",
+    "LateBP",
+    "PowerOfLove",
+    "EEPart1",
+    "BPSoon",
+    "LagGone",
+    "13.5",
+    "EternalAdversaries",
+    "Gambler",
+    "DMCAFree",
+    "Liberation",
+    "223",
+    "Cog5th"
   ],
   "translations": {
     "en": {
@@ -35,6 +55,12 @@
         "Prioritize upgrading your main units early in each match to build a solid defense.",
         "Try different character combinations to cover type disadvantages against bosses."
       ],
+      "guide": {
+        "introduction": "",
+        "progression": [],
+        "mechanics": [],
+        "resources": []
+      },
       "tutorials": {
         "redeem": {
           "title": "How to redeem codes in Anime Vanguards",
@@ -46,12 +72,6 @@
           ],
           "imageAlt": "Anime Vanguards code redemption tutorial"
         }
-      },
-      "guide": {
-        "introduction": "",
-        "progression": [],
-        "mechanics": [],
-        "resources": []
       }
     },
     "pt-BR": {
@@ -62,6 +82,12 @@
         "Priorize o fortalecimento das suas unidades principais no início das partidas para garantir uma defesa sólida.",
         "Experimente diferentes combinações de personagens no time para cobrir desvantagens de tipo contra os chefes."
       ],
+      "guide": {
+        "introduction": "",
+        "progression": [],
+        "mechanics": [],
+        "resources": []
+      },
       "tutorials": {
         "redeem": {
           "title": "Como resgatar códigos em Anime Vanguards",
@@ -71,15 +97,14 @@
             "Insira o código exatamente como escrito no campo de texto disponibilizado.",
             "Confirme no botão de resgate para adicionar as recompensas à sua conta."
           ],
-          "imageAlt": "Tutorial de resgate de códigos em Anime Vanguards"
+          "imageAlt": "Tutorial de códigos de Anime Vanguards"
         }
-      },
-      "guide": {
-        "introduction": "",
-        "progression": [],
-        "mechanics": [],
-        "resources": []
       }
     }
-  }
+  },
+  "expiredCodes": [
+    "Prepare",
+    "Miniupdate1",
+    "2BVisits"
+  ]
 }
