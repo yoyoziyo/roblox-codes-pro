@@ -11,8 +11,10 @@
     "icon": true,
     "thumbnail": false
   },
-  "codeStatus": "no-active-codes",
-  "codes": [],
+  "codeStatus": "active",
+  "codes": [
+    "MASCOT"
+  ],
   "translations": {
     "en": {
       "title": "Catalog Avatar Creator",
@@ -21,6 +23,12 @@
         "Try items before purchasing them.",
         "Do not confuse promotional codes with shared outfit codes."
       ],
+      "guide": {
+        "introduction": "",
+        "progression": [],
+        "mechanics": [],
+        "resources": []
+      },
       "tutorials": {
         "redeem": {
           "title": "How to redeem codes in Catalog Avatar Creator",
@@ -29,14 +37,8 @@
             "Open the in-game chat.",
             "Type /redeem, add a space and the code, then press Enter."
           ],
-          "imageAlt": "Catalog Avatar Creator code information"
+          "imageAlt": "Catalog Avatar Creator code redemption tutorial"
         }
-      },
-      "guide": {
-        "introduction": "",
-        "progression": [],
-        "mechanics": [],
-        "resources": []
       }
     },
     "pt-BR": {
@@ -46,6 +48,12 @@
         "Experimente os itens antes de comprá-los.",
         "Não confunda códigos promocionais com códigos de looks compartilhados."
       ],
+      "guide": {
+        "introduction": "",
+        "progression": [],
+        "mechanics": [],
+        "resources": []
+      },
       "tutorials": {
         "redeem": {
           "title": "Como resgatar códigos em Catalog Avatar Creator",
@@ -54,14 +62,8 @@
             "Abra o chat dentro do jogo.",
             "Digite /redeem, adicione um espaço e o código, depois pressione Enter."
           ],
-          "imageAlt": "Informações sobre códigos de Catalog Avatar Creator"
+          "imageAlt": "Tutorial de códigos de Catalog Avatar Creator"
         }
-      },
-      "guide": {
-        "introduction": "",
-        "progression": [],
-        "mechanics": [],
-        "resources": []
       }
     }
   }

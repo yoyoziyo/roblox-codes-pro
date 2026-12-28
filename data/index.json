@@ -587,18 +587,19 @@
       "slug": "catalog-avatar-creator",
       "icon": "/assets/games/catalog-avatar-creator/icon.webp",
       "status": "active",
-      "codeStatus": "no-active-codes",
-      "lastUpdated": "2026-09-18T15:00:00.000Z",
+      "codeStatus": "active",
+      "lastUpdated": "2026-12-28T01:13:27.212Z",
       "translations": {
         "en": {
           "title": "Catalog Avatar Creator",
-          "description": "Catalog Avatar Creator currently has no active codes. Find gameplay tips and redemption information."
+          "description": "Active Catalog Avatar Creator codes, gameplay tips, and redemption instructions."
         },
         "pt-BR": {
           "title": "Catalog Avatar Creator",
-          "description": "Catalog Avatar Creator não possui códigos ativos no momento. Confira dicas e informações de resgate."
+          "description": "Códigos ativos de Catalog Avatar Creator, dicas de jogo e instruções de resgate."
         }
-      }
+      },
+      "authorId": "yoite"
     },
     {
       "slug": "clean-all-the-leaves",
