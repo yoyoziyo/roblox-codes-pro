@@ -264,7 +264,7 @@
       "icon": "/assets/games/doors/icon.webp",
       "status": "active",
       "codeStatus": "active",
-      "lastUpdated": "2026-09-18T18:00:00.000Z",
+      "lastUpdated": "2026-12-28T01:14:10.528Z",
       "translations": {
         "en": {
           "title": "Doors",
@@ -274,7 +274,8 @@
           "title": "Doors",
           "description": "Códigos ativos de Doors, dicas de jogo e instruções de resgate."
         }
-      }
+      },
+      "authorId": "yoite"
     },
     {
       "slug": "dress-to-impress",

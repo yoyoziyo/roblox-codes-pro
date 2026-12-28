@@ -13,18 +13,9 @@
   },
   "codeStatus": "active",
   "codes": [
-    "FE4R_RBX",
     "NO_DATA",
-    "777",
-    "/E FREE",
-    "LAZYDEVS",
-    "3RD",
-    "RAGDOLL COMBAT",
-    "PATHSWAP",
-    "JUMP OVER THE BRICK",
-    "VOCAB HAVOC",
-    "SCREECHSUCKS",
     "8BITRYAN",
+    "VOCAB HAVOC",
     "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
     "BIJUU MIKE",
     "DANTDM",
@@ -43,8 +34,16 @@
     "54",
     "67",
     "CHEDDAR BALLS",
+    "/E FREE",
+    "FE4R_RBX",
+    "777",
+    "JUMP OVER THE BRICK",
+    "LAZYDEVS",
     "CRUSADERS",
-    "L"
+    "RAGDOLL COMBAT",
+    "3rd",
+    "PATHSWAP",
+    "SCREECHSUCKS"
   ],
   "translations": {
     "en": {
@@ -54,6 +53,12 @@
         "Watch for sound and visual cues so you know when to hide before a monster arrives.",
         "Use lighting items wisely to explore dark areas without exhausting your resources too quickly."
       ],
+      "guide": {
+        "introduction": "",
+        "progression": [],
+        "mechanics": [],
+        "resources": []
+      },
       "tutorials": {
         "redeem": {
           "title": "How to redeem codes in Doors",
@@ -65,12 +70,6 @@
           ],
           "imageAlt": "Doors code redemption tutorial"
         }
-      },
-      "guide": {
-        "introduction": "",
-        "progression": [],
-        "mechanics": [],
-        "resources": []
       }
     },
     "pt-BR": {
@@ -80,6 +79,12 @@
         "Fique atento aos sinais sonoros e visuais para saber quando se esconder antes da chegada de um monstro.",
         "Use itens de iluminação com sabedoria para explorar áreas escuras sem esgotar seus recursos rapidamente."
       ],
+      "guide": {
+        "introduction": "",
+        "progression": [],
+        "mechanics": [],
+        "resources": []
+      },
       "tutorials": {
         "redeem": {
           "title": "Como resgatar códigos em Doors",
@@ -89,15 +94,13 @@
             "Insira o código ativo no campo de texto situado na parte superior do menu da loja.",
             "Clique no botão de verificação ao lado para resgatar a recompensa."
           ],
-          "imageAlt": "Tutorial de resgate de códigos em Doors"
+          "imageAlt": "Tutorial de códigos de Doors"
         }
-      },
-      "guide": {
-        "introduction": "",
-        "progression": [],
-        "mechanics": [],
-        "resources": []
       }
     }
-  }
+  },
+  "expiredCodes": [
+    "3RD",
+    "L"
+  ]
 }
