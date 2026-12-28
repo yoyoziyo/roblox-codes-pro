@@ -57,7 +57,7 @@
       "slug": "basketball-zero",
       "icon": "/assets/games/basketball-zero/icon.webp",
       "status": "active",
-      "lastUpdated": "2026-09-18T15:00:00.000Z",
+      "lastUpdated": "2026-12-28T01:13:00.989Z",
       "translations": {
         "en": {
           "title": "Basketball Zero",
@@ -68,7 +68,8 @@
           "description": "Códigos ativos de Basketball Zero, dicas de jogo e instruções de resgate."
         }
       },
-      "codeStatus": "active"
+      "codeStatus": "active",
+      "authorId": "yoite"
     },
     {
       "slug": "dig-and-clean",

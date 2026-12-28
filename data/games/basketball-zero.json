@@ -13,12 +13,8 @@
   },
   "codeStatus": "active",
   "codes": [
-    "SCARYMONSTER",
-    "15SCARYMONSTER",
-    "IZURE",
-    "15IZURE",
-    "TATLISV2",
-    "15TATLISV2"
+    "LUH",
+    "15LUH"
   ],
   "translations": {
     "en": {
@@ -29,6 +25,12 @@
         "Save resources for spins and try to unlock personalities inspired by Kuroko's Basketball.",
         "Use the benefits you earn to improve your character's Zone and Style attributes."
       ],
+      "guide": {
+        "introduction": "",
+        "progression": [],
+        "mechanics": [],
+        "resources": []
+      },
       "tutorials": {
         "redeem": {
           "title": "How to redeem codes in Basketball Zero",
@@ -40,12 +42,6 @@
           ],
           "imageAlt": "Basketball Zero code redemption tutorial"
         }
-      },
-      "guide": {
-        "introduction": "",
-        "progression": [],
-        "mechanics": [],
-        "resources": []
       }
     },
     "pt-BR": {
@@ -56,6 +52,12 @@
         "Acumule recursos para realizar rodadas na tentativa de desbloquear personalidades de Kuroko's Basketball.",
         "Utilize os benefícios obtidos para aprimorar os atributos de zona e estilo do seu personagem."
       ],
+      "guide": {
+        "introduction": "",
+        "progression": [],
+        "mechanics": [],
+        "resources": []
+      },
       "tutorials": {
         "redeem": {
           "title": "Como resgatar códigos em Basketball Zero",
@@ -65,15 +67,17 @@
             "Acesse o menu de configurações ou a seção dedicada a códigos no jogo.",
             "Insira o código desejado exatamente como mostrado e confirme o resgate."
           ],
-          "imageAlt": "Tutorial de resgate de códigos em Basketball Zero"
+          "imageAlt": "Tutorial de códigos de Basketball Zero"
         }
-      },
-      "guide": {
-        "introduction": "",
-        "progression": [],
-        "mechanics": [],
-        "resources": []
       }
     }
-  }
+  },
+  "expiredCodes": [
+    "SCARYMONSTER",
+    "15SCARYMONSTER",
+    "IZURE",
+    "15IZURE",
+    "TATLISV2",
+    "15TATLISV2"
+  ]
 }
