@@ -247,7 +247,7 @@
       "icon": "/assets/games/fish-an-anime-rng/icon.webp",
       "status": "active",
       "codeStatus": "active",
-      "lastUpdated": "2026-09-18T21:00:00.000Z",
+      "lastUpdated": "2026-12-28T01:15:43.210Z",
       "translations": {
         "en": {
           "title": "Fish an Anime RNG",
@@ -257,7 +257,8 @@
           "title": "Fish an Anime RNG",
           "description": "Códigos ativos de Fish an Anime RNG, dicas de jogo e instruções de resgate."
         }
-      }
+      },
+      "authorId": "yoite"
     },
     {
       "slug": "doors",

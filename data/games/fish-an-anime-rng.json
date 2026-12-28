@@ -13,16 +13,9 @@
   },
   "codeStatus": "active",
   "codes": [
-    "Limerence Complexity",
-    "Her Home",
-    "20KMEMBERS",
-    "30KLIKES",
-    "Welcome to my world",
-    "Thank you so much <3",
-    "10KMEMBERS",
-    "10KCCU",
-    "20KLIKES",
-    "THANKYOUEVERYONE"
+    "GARDENFIX",
+    "Amnesia",
+    "20MVISITS"
   ],
   "translations": {
     "en": {
@@ -32,6 +25,12 @@
         "Complete the introductory tutorial to unlock the store and reward redemption.",
         "Invest the money earned at your base in stat upgrades to speed up your progress."
       ],
+      "guide": {
+        "introduction": "",
+        "progression": [],
+        "mechanics": [],
+        "resources": []
+      },
       "tutorials": {
         "redeem": {
           "title": "How to redeem codes in Fish an Anime RNG",
@@ -43,12 +42,6 @@
           ],
           "imageAlt": "Fish an Anime RNG code redemption tutorial"
         }
-      },
-      "guide": {
-        "introduction": "",
-        "progression": [],
-        "mechanics": [],
-        "resources": []
       }
     },
     "pt-BR": {
@@ -58,6 +51,12 @@
         "Conclua o tutorial inicial do jogo para liberar o acesso à loja e ao resgate de recompensas.",
         "Invista os ganhos obtidos na base em melhorias de atributos para acelerar o progresso."
       ],
+      "guide": {
+        "introduction": "",
+        "progression": [],
+        "mechanics": [],
+        "resources": []
+      },
       "tutorials": {
         "redeem": {
           "title": "Como resgatar códigos em Fish an Anime RNG",
@@ -67,15 +66,21 @@
             "Clique no ícone de loja (Store) localizado no canto esquerdo da tela.",
             "Digite um código válido na caixa de texto localizada na parte inferior do menu."
           ],
-          "imageAlt": "Tutorial de resgate de códigos em Fish an Anime RNG"
+          "imageAlt": "Tutorial de códigos de Fish an Anime RNG"
         }
-      },
-      "guide": {
-        "introduction": "",
-        "progression": [],
-        "mechanics": [],
-        "resources": []
       }
     }
-  }
+  },
+  "expiredCodes": [
+    "Limerence Complexity",
+    "Her Home",
+    "20KMEMBERS",
+    "30KLIKES",
+    "Welcome to my world",
+    "Thank you so much <3",
+    "10KMEMBERS",
+    "10KCCU",
+    "20KLIKES",
+    "THANKYOUEVERYONE"
+  ]
 }
